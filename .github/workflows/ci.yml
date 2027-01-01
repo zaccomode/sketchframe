@@ -23,6 +23,13 @@ jobs:
     # Xcodes cannot open. Xcode 27 is only on GitHub's preview image so far,
     # whose label is xcode-27; there is no macos-27, and a job asking for one
     # queues until it times out rather than failing.
+    #
+    # The preview image is also short of runners at times. A red `check` with
+    # no steps run, whose log says the job "was not acquired by Runner of type
+    # hosted", is that and not a build break: re-run the job. A `check`
+    # cancelled because "a higher priority waiting request" exists was
+    # replaced by a newer run of the same ref (the concurrency group above):
+    # look at that run instead.
     runs-on: xcode-27
     steps:
       - uses: actions/checkout@v7
